@@ -1,0 +1,131 @@
+<!-- Контейнер оверлею (Blur фон) -->
+<div class="annul-overlay" id="annulModal">
+  <div class="annul-modal">
+    <!-- Анімована іконка помилки -->
+    <div class="icon-container">
+      <div class="x-icon"><span>&times;</span></div>
+    </div>
+
+    <h1>Тест анульовано</h1>
+    <p class="main-msg">Порушення правил тестування (3 з 3)</p>
+    
+    <div class="details">
+      <p class="reason">Причина: Ви багато разів вийшли зі сторінки під час тесту</p>
+      <div class="score-box">
+        <span class="label">Твій результат:</span>
+        <span class="score">0 балів</span>
+      </div>
+    </div>
+
+    <!-- Прогрес бар анулювання -->
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+
+    <div class="actions">
+      <!-- Кнопка "На головну" -->
+      <button class="btn btn-primary" onclick="goHome()">На головну</button>
+      <!-- Кнопка "Спробувати ще раз" прихована (згідно з умовою 3/3 вичерпано) -->
+      <!-- <button class="btn btn-secondary">Спробувати ще раз</button> -->
+    </div>
+
+    <div class="footer-info">
+      <p>3/3 спроб вичерпано</p>
+      <a href="#" class="rules-link">Правила тестування</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+  /* Overlay (Darker) */
+  .annul-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease-out forwards;
+    font-family: 'Inter', sans-serif;
+    z-index: 9999;
+  }
+
+  /* Modal Card */
+  .annul-modal {
+    background: #FAFAFA;
+    padding: 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  /* Icon Animation */
+  .icon-container { margin-bottom: 20px; }
+  .x-icon {
+    width: 60px; height: 60px;
+    background: #DC2626;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin: 0 auto;
+    animation: shake 1.5s ease-in-out infinite;
+  }
+
+  h1 { color: #1A1A1A; font-size: 24px; margin-bottom: 8px; }
+  .main-msg { color: #DC2626; font-weight: 600; margin-bottom: 20px; }
+  
+  .details { margin-bottom: 25px; }
+  .reason { color: #666; font-size: 14px; margin-bottom: 15px; }
+  
+  .score-box {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    animation: pulse 2s infinite;
+  }
+  .score { color: #DC2626; font-weight: 700; font-size: 18px; }
+
+  /* Progress Bar */
+  .progress-bar {
+    width: 100%; height: 6px; 
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 25px;
+  }
+  .progress-fill { width: 100%; height: 100%; background: #DC2626; }
+
+  /* Buttons */
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn { padding: 12px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
+  .btn-primary { background: #1A1A1A; color: white; }
+  .btn-primary:hover { background: #333; }
+
+  .footer-info { margin-top: 20px; font-size: 12px; }
+  .rules-link { color: #666; text-decoration: underline; }
+
+  /* Keyframe Animations */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); border-color: #ddd; }
+    50% { transform: scale(1.02); border-color: #DC2626; }
+    100% { transform: scale(1); border-color: #ddd; }
+  }
+</style>
